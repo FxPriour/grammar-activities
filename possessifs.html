@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les possessifs en anglais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clear, encouraging, school worksheet you can actually do on screen
+   IDEA: parcel tags in a warehouse – every object labelled with its owner
+   PICTURE: hanging kraft tags reading mine / yours / theirs
+   COLOUR and TYPE: kraft brown field, ink, label blue accent; Archivo 800 + Atkinson Hyperlegible
+   LAYOUT: kraft hero, section links, one reading column, lesson card then exercise cards */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141210);--ink:light-dark(#1b1a17,#efe9df);--mute:light-dark(#5e574d,#b3a998);
+--kraft:light-dark(#c9a26b,#5d4528);--kraft2:light-dark(#b98d52,#4a3720);--paper:light-dark(#fbf7f1,#1f1b17);
+--line:light-dark(#e3dccf,#3a332b);--blue:light-dark(#1f4fd8,#7fa2ff);--ok:light-dark(#17794a,#5fd39b);--bad:light-dark(#b8322b,#ff8a80);
+--okbg:light-dark(#e6f5ec,#123222);--badbg:light-dark(#fbe9e7,#3a1a17);--shown:light-dark(#eef2ff,#1b2240)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tag{animation:none!important}}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-weight:800;font-size:clamp(34px,6vw,52px)}
+h2{font-weight:800;font-size:clamp(26px,4vw,34px);margin:8px 0 14px}
+h3{font-weight:800;font-size:21px;margin:0 0 6px}
+.hero{background:var(--kraft);padding:clamp(28px,5vw,60px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero p{font-size:19px;max-width:34em;margin:14px 0 0}
+.hero svg{width:100%;height:auto;max-height:300px}
+.tag{transform-box:fill-box;transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
+g:nth-of-type(2)>.tag{animation-delay:-2s}g:nth-of-type(3)>.tag{animation-delay:-3.5s}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px;border:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{border-color:var(--blue);color:var(--blue)}
+main{max-width:860px;margin:0 auto;padding:0 max(4vw,16px) 64px}
+section{padding-top:40px}
+.lesson{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px}
+.lesson p{margin:8px 0}.lesson ul{margin:6px 0;padding-inline-start:22px}
+.ex{border:2px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+.ex .how{color:var(--mute);margin:0 0 12px}
+.ex ol{margin:0;padding-inline-start:26px}.ex li{margin:10px 0}
+.eg{color:var(--mute)}.eg::after{content:" (exemple)";font-style:italic}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:0;border-bottom:2px solid var(--mute);padding:2px 4px;width:9em;max-width:100%}
+input.w{width:13em}textarea{width:100%;border:2px solid var(--line);border-radius:8px;padding:8px;min-height:48px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ok{background:var(--okbg)!important;border-color:var(--ok)!important}.bad{background:var(--badbg)!important;border-color:var(--bad)!important}.shown{background:var(--shown)!important;border-color:var(--blue)!important}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.score{font-weight:700}
+.opt{min-height:38px;padding:4px 10px;margin:2px;border-width:2px;border-color:var(--line)}
+.opt.sel{border-color:var(--ink);font-weight:700}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.bank span{border:2px dashed var(--kraft2);border-radius:8px;padding:2px 10px}
+.fix{display:none;margin-top:4px;color:var(--blue)}.fix.on{display:block}
+.pair{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center;margin-top:6px}.pair input{width:100%}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}th{background:var(--paper);font-weight:700}
+td:first-child{text-align:start;background:var(--paper)}td input{width:100%;text-align:center;border-bottom-width:1px}
+.trap{border-inline-start:5px solid var(--blue);padding:4px 0 4px 14px;margin:12px 0}
+.scroll{overflow-x:auto}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:24px 16px 40px}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.hero svg{max-height:200px}table{font-size:13px}.lesson,.ex{padding:16px 14px}}
+</style></head><body>
+
+<header class="hero">
+  <div>
+    <h1>Les possessifs en anglais</h1>
+    <p><b>my, mine, whose…</b> – lisez chaque point de la leçon, puis faites les exercices juste en dessous. Cliquez sur «&nbsp;Vérifier&nbsp;» pour vous corriger.</p>
+  </div>
+  <svg viewBox="0 0 420 260" role="img" aria-label="Trois étiquettes de colis : mine, yours, theirs">
+    <defs>
+      <g id="t"><rect x="-58" y="40" width="116" height="150" rx="14" fill="#efe3cf" stroke="#1b1a17" stroke-width="3"/><path d="M-58 70h116" stroke="#1b1a17" stroke-width="2" stroke-dasharray="6 6"/><circle cx="0" cy="56" r="8" fill="none" stroke="#1b1a17" stroke-width="3"/><path d="M0 0V48" stroke="#1b1a17" stroke-width="3"/><rect x="-40" y="150" width="80" height="20" fill="#1f4fd8"/></g>
+    </defs>
+    <path d="M10 18H410" stroke="#1b1a17" stroke-width="5" stroke-linecap="round"/>
+    <g transform="translate(80 18)"><g class="tag"><use href="#t"/><text y="122" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="28" fill="#1b1a17">mine</text></g></g>
+    <g transform="translate(210 18)"><g class="tag"><use href="#t"/><text y="122" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="28" fill="#1b1a17">yours</text></g></g>
+    <g transform="translate(340 18)"><g class="tag"><use href="#t"/><text y="122" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="27" fill="#1b1a17">theirs</text></g></g>
+  </svg>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#tableau">1. Tableau</a><a href="#determinants">2. my, his, her…</a><a href="#pronoms">3. mine, yours…</a><a href="#friend">4. a friend of mine</a><a href="#whose">5. Whose…&nbsp;?</a><a href="#bilan">6. Bilan</a>
+</nav>
+
+<main>
+<section id="tableau">
+  <h2>1. Le tableau des pronoms</h2>
+  <div class="ex" id="tab"><p class="how">Complétez le tableau. La première ligne est donnée en exemple.</p><div class="scroll" data-body></div></div>
+</section>
+
+<section id="determinants">
+  <h2>2. Les déterminants possessifs</h2>
+  <div class="lesson">
+    <h3>my, your, his, her, its, our, their</h3>
+    <p>Ils se placent toujours devant un nom&nbsp;: <i>my car</i>, <i>their friends</i>.</p>
+    <p class="trap"><b>Attention, piège&nbsp;!</b> En français, le possessif s’accorde avec l’objet possédé (<i>son</i> vélo, <i>sa</i> voiture). En anglais, il dépend uniquement du <b>possesseur</b>&nbsp;:</p>
+    <ul>
+      <li>Paul et <b>sa</b> sœur → Paul and <b>his</b> sister (le possesseur est un homme)</li>
+      <li>Marie et <b>son</b> frère → Marie and <b>her</b> brother (la possesseure est une femme)</li>
+      <li>Le chat et <b>sa</b> queue → the cat and <b>its</b> tail (le possesseur est un animal ou une chose)</li>
+    </ul>
+    <p>Autres points à retenir&nbsp;:</p>
+    <ul>
+      <li>Ils ne prennent jamais de «&nbsp;s&nbsp;» au pluriel&nbsp;: <i>their friends</i> (et non «&nbsp;theirs friends&nbsp;»).</li>
+      <li><b>its</b> (possessif) ≠ <b>it’s</b> (= <i>it is</i>)&nbsp;: <i>The cat is sitting on its tail.</i></li>
+      <li>Avec les parties du corps et les vêtements, l’anglais utilise le possessif là où le français met un article&nbsp;: <i>I’m going to wash my hair</i> (Je vais me laver <b>les</b> cheveux).</li>
+    </ul>
+  </div>
+  <div class="ex" id="e1"><h3>Exercice 1 – Les déterminants possessifs</h3><p class="how">Complétez avec <b>my, your, his, her, its, our</b> ou <b>their</b>. Regardez bien qui est le possesseur.</p><div data-body></div></div>
+  <div class="ex" id="e2"><h3>Exercice 2 – Déterminant possessif + nom</h3><p class="how">Complétez avec un déterminant possessif et l’un des noms de la liste.</p><div class="bank"><span>bikes</span><span>homework</span><span>husband</span><span>job</span><span>keys</span><span>name</span><span>umbrella</span></div><div data-body></div></div>
+  <div class="ex" id="e3"><h3>Exercice 3 – Pronom complément + déterminant possessif</h3><p class="how">Complétez les phrases sur le modèle de l’exemple.</p><div data-body></div></div>
+</section>
+
+<section id="pronoms">
+  <h2>3. Les pronoms possessifs</h2>
+  <div class="lesson">
+    <h3>mine, yours, his, hers, ours, theirs</h3>
+    <p>Ils s’emploient <b>sans nom</b>&nbsp;: ils remplacent «&nbsp;déterminant + nom&nbsp;».</p>
+    <ul>
+      <li><i>Is this book mine or yours?</i> (= my book or your book)</li>
+      <li><i>It’s their problem, not ours.</i> (= not our problem)</li>
+      <li><i>We went in our car and they went in theirs.</i> (= their car)</li>
+    </ul>
+    <p>Attention&nbsp;:</p>
+    <ul>
+      <li><b>Pas d’article</b>&nbsp;: le mien = <i>mine</i> (et non «&nbsp;the mine&nbsp;»).</li>
+      <li><b>Jamais d’apostrophe</b>&nbsp;: <i>hers, ours, theirs</i> (et non «&nbsp;her’s, our’s, their’s&nbsp;»).</li>
+      <li><b>his</b> est à la fois déterminant et pronom&nbsp;: <i>Is this his camera or hers?</i> – <i>It’s his.</i></li>
+    </ul>
+  </div>
+  <div class="ex" id="e4"><h3>Exercice 4 – Déterminant ou pronom&nbsp;?</h3><p class="how">Cliquez sur le mot qui convient.</p><div data-body></div></div>
+</section>
+
+<section id="friend">
+  <h2>4. a friend of mine = un de mes amis</h2>
+  <div class="lesson">
+    <p>Pour dire «&nbsp;un de mes amis&nbsp;» ou «&nbsp;un ami à moi&nbsp;», on utilise <b>of + pronom possessif</b>&nbsp;:</p>
+    <ul>
+      <li><i>I went out with a friend of mine.</i> (et non «&nbsp;a friend of me&nbsp;»)</li>
+      <li><i>Tom was with a friend of his.</i> (et non «&nbsp;a friend of him&nbsp;»)</li>
+      <li><i>Are those people friends of yours?</i> (et non «&nbsp;friends of you&nbsp;»)</li>
+    </ul>
+  </div>
+  <div class="ex" id="e5"><h3>Exercice 5 – a friend of mine</h3><p class="how">Terminez les phrases avec <b>friend(s) of mine / yours / his / hers / ours / theirs</b>.</p><div data-body></div></div>
+</section>
+
+<section id="whose">
+  <h2>5. Whose…&nbsp;? = À qui…&nbsp;?</h2>
+  <div class="lesson">
+    <p><i>Whose</i> sert à demander à qui appartient quelque chose. On peut l’employer avec ou sans nom&nbsp;:</p>
+    <ul>
+      <li><i>Whose money is this?</i> / <i>Whose is this?</i> – <i>It’s mine.</i></li>
+      <li><i>Whose shoes are these?</i> / <i>Whose are these?</i> – <i>They’re John’s.</i></li>
+    </ul>
+    <p>Ne confondez pas <b>whose</b> (à qui) et <b>who’s</b> (= <i>who is</i>), qui se prononcent de la même façon.</p>
+  </div>
+  <div class="ex" id="e6"><h3>Exercice 6 – Whose…&nbsp;?</h3><p class="how">Lisez chaque situation. Écrivez la question (A) avec <b>Whose</b> et la réponse (B) avec un <b>pronom possessif</b>.<br><span class="eg">une voiture – elle appartient à vos voisins → A&nbsp;: <i>Whose car is this?</i> B&nbsp;: <i>It’s theirs.</i></span></p><div data-body></div></div>
+</section>
+
+<section id="bilan">
+  <h2>6. Bilan</h2>
+  <div class="ex" id="e7"><h3>Exercice 7 – Correct ou incorrect&nbsp;?</h3><p class="how">Pour chaque phrase, choisissez ✓ (correcte) ou ✗ (incorrecte). Après vérification, la correction s’affiche.</p><div data-body></div></div>
+  <div class="ex" id="e8"><h3>Exercice 8 – Traduction</h3><p class="how">Traduisez les phrases en anglais, puis comparez avec une traduction possible.</p><div data-body></div></div>
+</section>
+</main>
+<footer>Leçon et exercices – les possessifs et les pronoms en anglais.</footer>
+
+<script>
+{
+const N = ' ';
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/[“”"«»]/g, '').replace(/\s+/g, ' ').trim()
+  .replace(/[.?!;,]+$/, '').trim()
+  .replace(/\bit is\b/g, "it's").replace(/\bthey are\b/g, "they're");
+
+/* --- données --- */
+// [réponse|variante] devient une case à remplir ; ex:1 = exemple déjà rempli
+const E1 = [['Do you like [your] new phone?',1], ['I know Mr Watson, but I don’t know [his] wife.'], ['Emma lives in Lyon with [her] brother.'], ['Tom and [his] sister are twins.'], ['We’re having a party. We’re going to invite all [our] friends.'], ['The children are in the garden with [their] dog.'], ['This tree is beautiful. [Its] leaves turn red in autumn.'], ['I’m going to wash [my] hair before I go out.'], ['I want to call Lucy. Do you know [her] phone number?'], ['My neighbours are very nice. [Their] children often help me with my shopping.']];
+const E2 = [['Karim works in a supermarket. He doesn’t like [his job].',1], ['I can’t open the door. I’ve lost [my keys].'], ['Sarah is married. [Her husband] is a bus driver.'], ['It’s raining! Take [your umbrella].'], ['The students are in the library. They’re doing [their homework].'], ['“Do you know that girl?” “Yes, but I’ve forgotten [her name].”'], ['We go to school by bike. [Our bikes] are in the garage.']];
+const E3 = [['We invited her to have dinner with [us] at [our] flat.',1], ['He invited us to have dinner with [him] at [his] flat.'], ['They invited me to have dinner with [them] at [their] flat.'], ['I invited them to have dinner with [me] at [my] flat.'], ['She invited us to have dinner with [her] at [her] flat.'], ['Did you invite him to have dinner with [you] at [your] flat?']];
+// {a/b*} : * = bonne réponse
+const E4 = ['This isn’t {my*/mine} bag. {My/Mine*} is blue.', 'This is a nice pen. Is it {your/yours*}?', 'Whose keys are these? {Her/Hers*} or {his*/him}?', 'Julie is going to the cinema with {her*/hers} brother.', '{Our*/Ours} flat is smaller than {their/theirs*}.', 'They’ve got three cats, but I don’t know {their*/theirs} names.', 'Can I borrow your bike? {My/Mine*} is broken.', 'Is that car {theirs*/their’s}?'];
+const E5 = [['I went to a concert with a [friend of mine].',1], ['My parents went to Italy with some [friends of theirs].'], ['Emma is at the café with a [friend of hers].'], ['On Saturday, we played football with some [friends of ours].'], ['Max called a [friend of his] to help him move house.'], ['Who are those people? Are they [friends of yours]?']];
+// situation, nom anglais (variantes séparées par |), pluriel ?, réponse B
+const E6 = [['un appareil photo – il appartient à Paul', 'camera', 0, 'his'], ['des gants – ils appartiennent à Léa', 'gloves', 1, 'hers'], ['un gâteau – il est à vous et à votre frère', 'cake', 0, 'ours'], ['des lunettes – elles appartiennent à la personne à qui vous parlez', 'glasses', 1, 'yours'], ['des livres – ils appartiennent à Tom et Sam', 'books', 1, 'theirs'], ['un téléphone – il est à vous', 'phone|mobile|mobile phone', 0, 'mine']];
+const E7 = [['Whose phone is this? Is it your?', 0, 'Is it yours?'], ['This year, we’re going to Paris with our friends.', 1], ['The glasses on the table are my.', 0, '… are mine.'], ['This is Brian’s wallet. Look, his cards are inside.', 1], ['Those headphones aren’t mine. They’re hers.', 1], ['Is that car theirs? Ask them to move it.', 1], ['The cat is sitting on it’s tail.', 0, '… on its tail.'], ['We’ve just moved here. Our is the house with the blue door.', 0, 'Ours is the house with the blue door.'], ['Marie is on the phone with his brother.', 0, '… with her brother.'], ['Yesterday I met a friend of me in town.', 0, '… a friend of mine …'], ['Theirs children are very polite.', 0, 'Their children are very polite.'], ['Is this umbrella the yours?', 0, 'Is this umbrella yours?']];
+const E8 = [['Paul et sa sœur travaillent dans un entrepôt.', 'Paul and his sister work in a warehouse.'], ['Marie cherche son badge.', 'Marie is looking for her badge.'], ['Ce chariot élévateur n’est pas à nous, c’est le leur.', 'This forklift (truck) isn’t ours, it’s theirs.'], ['À qui sont ces cartons' + N + '? – Ce sont les miens.', 'Whose boxes are these? – They’re mine.'], ['Le camion est en retard' + N + '; son chauffeur est malade.', 'The lorry (truck) is late; its driver is ill (sick).'], ['J’ai déjeuné avec un de mes collègues.', 'I had lunch with a colleague of mine.'], ['Mettez vos chaussures de sécurité' + N + '!', 'Put on your safety shoes!']];
+const TAB = [['1re pers. du singulier (je)', 'I me my mine myself'], ['2e pers. du singulier (tu / vous)', 'you you your yours yourself'], ['3e pers. du sing. – masculin (il)', 'he him his his himself'], ['3e pers. du sing. – féminin (elle)', 'she her her hers herself'], ['3e pers. du sing. – neutre (chose, animal)', 'it it its its|-|– itself'], ['1re pers. du pluriel (nous)', 'we us our ours ourselves'], ['2e pers. du pluriel (vous)', 'you you your yours yourselves'], ['3e pers. du pluriel (ils / elles)', 'they them their theirs themselves']];
+
+/* --- rendu --- */
+const inp = (ans, cls = '') => `<input class="${cls}" data-a="${esc(ans)}" aria-label="réponse" autocomplete="off" spellcheck="false" autocapitalize="off">`;
+const blanks = (t, w) => esc(t).replace(/\[([^\]]+)\]/g, (_, a) => inp(a, w ? 'w' : ''));
+const body = id => document.querySelector('#' + id + ' [data-body]');
+const listOf = (arr, f) => '<ol>' + arr.map(f).join('') + '</ol>';
+const exItem = ([t, eg], w) => eg ? `<li class="eg">${esc(t).replace(/\[([^\]]+)\]/g, '<b>$1</b>')}</li>` : `<li>${blanks(t, w)}</li>`;
+
+body('e1').innerHTML = listOf(E1, x => exItem(x));
+body('e2').innerHTML = listOf(E2, x => exItem(x, 1));
+body('e3').innerHTML = listOf(E3, x => exItem(x));
+body('e5').innerHTML = listOf(E5, x => exItem(x, 1));
+body('e4').innerHTML = listOf(E4, t => '<li>' + esc(t).replace(/\{([^}]+)\}/g, (_, g) => `<span class="grp" role="group">${g.split('/').map(o => `<button type="button" class="opt" data-ok="${o.endsWith('*') ? 1 : 0}">${o.replace('*', '')}</button>`).join('')}</span>`) + '</li>');
+const qVariants = (noun, pl) => { const v = pl ? ['are these', 'are those', 'are they'] : ['is this', 'is that', 'is it']; const out = []; for (const n of noun.split('|').concat([''])) for (const x of v) out.push(('whose ' + (n ? n + ' ' : '') + x).replace(/\s+/g, ' ')); return out.join('|'); };
+body('e6').innerHTML = listOf(E6, ([s, n, pl, b]) => `<li>${esc(s)}<div class="pair"><span>A${N}:</span>${inp(qVariants(n, pl), 'w')}<span>B${N}:</span>${inp((pl ? "they're " : "it's ") + b, 'w')}</div></li>`);
+body('e7').innerHTML = listOf(E7, ([t, ok, fix]) => `<li>« ${esc(t)} »<br><span class="grp jud" role="group"><button type="button" class="opt" data-ok="${ok}">✓ correcte</button><button type="button" class="opt" data-ok="${ok ? 0 : 1}">✗ incorrecte</button></span><div class="fix">${ok ? 'La phrase est correcte.' : 'Correction' + N + ': ' + esc(fix)}</div></li>`);
+body('e8').innerHTML = listOf(E8, ([fr, en]) => `<li>${esc(fr)}<textarea aria-label="votre traduction"></textarea><div class="fix">Traduction possible${N}: <i>${esc(en)}</i></div></li>`);
+const heads = ['Personne', 'Pronom sujet', 'Pronom complément', 'Déterminant possessif', 'Pronom possessif', 'Pronom réfléchi'];
+body('tab').innerHTML = `<table><thead><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${TAB.map(([p, w], i) => `<tr><td>${esc(p)}</td>${w.split(' ').map(a => i ? `<td>${inp(a)}</td>` : `<td><b>${esc(a)}</b></td>`).join('')}</tr>`).join('')}</tbody></table><p class="eg" style="margin-top:8px">Pour «${N}it${N}», le pronom possessif <i>its</i> existe mais ne s’emploie presque jamais${N}: vous pouvez écrire «${N}–${N}».</p>`.replace('class="eg" style', 'style');
+
+/* --- barre d'outils et correction --- */
+for (const ex of document.querySelectorAll('.ex')) {
+  const trans = ex.id === 'e8';
+  ex.insertAdjacentHTML('beforeend', `<div class="bar">${trans ? '' : '<button type="button" class="main" data-act="check">Vérifier</button>'}<button type="button" data-act="show">${trans ? 'Voir les traductions' : 'Afficher les réponses'}</button><button type="button" data-act="reset">Recommencer</button><span class="score" aria-live="polite"></span></div>`);
+}
+const mark = (el, ok) => { el.classList.remove('ok', 'bad', 'shown'); el.classList.add(ok ? 'ok' : 'bad'); };
+function check(ex) {
+  let good = 0, total = 0;
+  for (const i of ex.querySelectorAll('input')) { total++; const ok = i.dataset.a.split('|').map(norm).includes(norm(i.value)); if (ok) good++; mark(i, ok); }
+  for (const g of ex.querySelectorAll('.grp')) {
+    total++; const s = g.querySelector('.sel'); const ok = !!s && s.dataset.ok === '1'; if (ok) good++;
+    g.querySelectorAll('.opt').forEach(b => b.classList.remove('ok', 'bad', 'shown')); if (s) mark(s, ok);
+    const f = g.parentElement.querySelector('.fix'); if (f) f.classList.add('on');
+  }
+  ex.querySelector('.score').textContent = `${good}${N}/${N}${total}` + (good === total ? ' – bravo' + N + '!' : '');
+}
+function show(ex) {
+  for (const i of ex.querySelectorAll('input')) { i.value = i.dataset.a.split('|')[0].replace(/^whose/, 'Whose'); i.classList.remove('ok', 'bad'); i.classList.add('shown'); }
+  for (const g of ex.querySelectorAll('.grp')) g.querySelectorAll('.opt').forEach(b => { b.classList.remove('ok', 'bad'); b.classList.toggle('shown', b.dataset.ok === '1'); });
+  ex.querySelectorAll('.fix').forEach(f => f.classList.add('on'));
+  ex.querySelector('.score').textContent = '';
+}
+function reset(ex) {
+  ex.querySelectorAll('input,textarea').forEach(i => { i.value = ''; i.classList.remove('ok', 'bad', 'shown'); });
+  ex.querySelectorAll('.opt').forEach(b => b.classList.remove('sel', 'ok', 'bad', 'shown'));
+  ex.querySelectorAll('.fix').forEach(f => f.classList.remove('on'));
+  ex.querySelector('.score').textContent = '';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const ex = b.closest('.ex');
+  if (b.classList.contains('opt')) { const g = b.closest('.grp'); g.querySelectorAll('.opt').forEach(o => { o.classList.remove('sel', 'ok', 'bad', 'shown'); o.setAttribute('aria-pressed', 'false'); }); b.classList.add('sel'); b.setAttribute('aria-pressed', 'true'); return; }
+  const a = b.dataset.act; if (a === 'check') check(ex); else if (a === 'show') show(ex); else if (a === 'reset') reset(ex);
+});
+document.addEventListener('input', e => { if (e.target.matches('input')) e.target.classList.remove('ok', 'bad', 'shown'); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); check(e.target.closest('.ex')); } });
+}
+</script>
+</body>
+</html>
