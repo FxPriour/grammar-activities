@@ -10,6 +10,7 @@ Chaque activité est une page HTML autonome : la leçon est découpée en points
 | Activité | Contenu |
 | --- | --- |
 | [Les possessifs en anglais](https://fxpriour.github.io/grammar-activities/possessifs.html) | Tableau des pronoms, déterminants possessifs (*my, his, her…*), pronoms possessifs (*mine, yours…*), *a friend of mine*, *Whose…?*, bilan et traduction |
+| [Linking words – les mots de liaison](https://fxpriour.github.io/grammar-activities/linking_words.html) | Conjonctions, prépositions et adverbes de liaison, tableaux par fonction (ajout, opposition, cause, conséquence, but, temps, exemple, condition, conclusion), pièges des francophones, six exercices |
 
 ## Fonctionnement
 

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linking words – les mots de liaison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* IDEA: linking words as chain links joining ideas – same kraft/ink/blue system as the other activities */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141210);--ink:light-dark(#1b1a17,#efe9df);--mute:light-dark(#5e574d,#b3a998);
+--kraft:light-dark(#c9a26b,#5d4528);--kraft2:light-dark(#b98d52,#4a3720);--paper:light-dark(#fbf7f1,#1f1b17);
+--line:light-dark(#e3dccf,#3a332b);--blue:light-dark(#1f4fd8,#7fa2ff);--ok:light-dark(#17794a,#5fd39b);--bad:light-dark(#b8322b,#ff8a80);
+--okbg:light-dark(#e6f5ec,#123222);--badbg:light-dark(#fbe9e7,#3a1a17);--shown:light-dark(#eef2ff,#1b2240)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tag{animation:none!important}}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-weight:800;font-size:clamp(34px,6vw,52px)}
+h2{font-weight:800;font-size:clamp(26px,4vw,34px);margin:8px 0 14px}
+h3{font-weight:800;font-size:21px;margin:0 0 6px}
+.hero{background:var(--kraft);padding:clamp(28px,5vw,60px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero p{font-size:19px;max-width:34em;margin:14px 0 0}
+.hero svg{width:100%;height:auto;max-height:300px}
+.tag{transform-box:fill-box;transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
+g:nth-of-type(2)>.tag{animation-delay:-2s}g:nth-of-type(3)>.tag{animation-delay:-3.5s}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px;border:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{border-color:var(--blue);color:var(--blue)}
+main{max-width:860px;margin:0 auto;padding:0 max(4vw,16px) 64px}
+section{padding-top:40px}
+.lesson{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px}
+.lesson p{margin:8px 0}.lesson ul{margin:6px 0;padding-inline-start:22px}
+.ex{border:2px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+.ex .how{color:var(--mute);margin:0 0 12px}
+.ex ol{margin:0;padding-inline-start:26px}.ex li{margin:10px 0}
+.eg{color:var(--mute)}.eg::after{content:" (exemple)";font-style:italic}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:0;border-bottom:2px solid var(--mute);padding:2px 4px;width:9em;max-width:100%}
+input.w{width:13em}textarea{width:100%;border:2px solid var(--line);border-radius:8px;padding:8px;min-height:48px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ok{background:var(--okbg)!important;border-color:var(--ok)!important}.bad{background:var(--badbg)!important;border-color:var(--bad)!important}.shown{background:var(--shown)!important;border-color:var(--blue)!important}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.score{font-weight:700}
+.opt{min-height:38px;padding:4px 10px;margin:2px;border-width:2px;border-color:var(--line)}
+.opt.sel{border-color:var(--ink);font-weight:700}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.bank span{border:2px dashed var(--kraft2);border-radius:8px;padding:2px 10px}
+.fix{display:none;margin-top:4px;color:var(--blue)}.fix.on{display:block}
+.pair{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center;margin-top:6px}.pair input{width:100%}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px;text-align:center}th{background:var(--paper);font-weight:700}
+td:first-child{text-align:start;background:var(--paper)}
+.ref td,.ref th{text-align:start;vertical-align:top}.ref{min-width:560px}
+.cat{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.cat .opt{font-size:14px;min-height:34px}
+.count{margin-top:8px;color:var(--mute)}.count b{color:var(--ink)}
+.link{animation:pulse 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.link{animation:none}}td input{width:100%;text-align:center;border-bottom-width:1px}
+.trap{border-inline-start:5px solid var(--blue);padding:4px 0 4px 14px;margin:12px 0}
+.scroll{overflow-x:auto}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:24px 16px 40px}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.hero svg{max-height:200px}table{font-size:13px}.lesson,.ex{padding:16px 14px}}
+</style></head><body>
+
+<header class="hero">
+  <div>
+    <h1>Linking words</h1>
+    <p><b>although, despite, however, unless…</b> – les mots de liaison relient les idées. Lisez la leçon, puis faites les exercices. Cliquez sur «&nbsp;Vérifier&nbsp;» pour vous corriger.</p>
+  </div>
+  <svg viewBox="0 0 420 220" role="img" aria-label="Trois maillons de chaîne : and, but, so">
+<g class="link"><rect x="20" y="70" width="130" height="80" rx="40" fill="none" stroke="#1b1a17" stroke-width="10"/><text x="85" y="120" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="30" fill="#1b1a17">and</text></g>
+<g class="link" style="animation-delay:-1.5s"><rect x="145" y="70" width="130" height="80" rx="40" fill="none" stroke="#1f4fd8" stroke-width="10"/><text x="210" y="120" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="30" fill="#1f4fd8">but</text></g>
+<g class="link" style="animation-delay:-3s"><rect x="270" y="70" width="130" height="80" rx="40" fill="none" stroke="#1b1a17" stroke-width="10"/><text x="335" y="120" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="30" fill="#1b1a17">so</text></g>
+</svg>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#familles">1. Trois constructions</a><a href="#fonctions">2. Par fonction</a><a href="#pieges">3. Pièges</a><a href="#ex-a">A. Tri</a><a href="#ex-b">B. Choix</a><a href="#ex-c">C. Réécriture</a><a href="#ex-d">D. Texte</a><a href="#ex-e">E. Traduction</a><a href="#ex-f">F. Écriture</a>
+</nav>
+
+<main>
+<section id="familles">
+  <h2>1. Trois familles, trois constructions</h2>
+  <div class="lesson">
+    <p>Avant d'apprendre des listes, il faut savoir <b>comment chaque mot se construit</b>.</p>
+    <div class="scroll"><table class="ref"><thead><tr><th>Famille</th><th>Se construit avec</th><th>Exemples</th></tr></thead><tbody><tr><td><b>Conjonctions</b></td><td>une proposition (sujet + verbe)</td><td><i>because, although, while, whereas, unless, so that, when</i></td></tr><tr><td><b>Prépositions</b></td><td>un nom ou un V-ing</td><td><i>because of, despite, in spite of, due to, thanks to, instead of</i></td></tr><tr><td><b>Adverbes de liaison</b></td><td>en début de phrase, suivis d'une virgule&nbsp;: ils relient deux phrases</td><td><i>However, Therefore, Moreover, As a result, Nevertheless</i></td></tr></tbody></table></div>
+    <p style="margin-top:14px"><b>Même idée, trois constructions&nbsp;:</b></p>
+    <ul>
+      <li><i>Although it was raining, they played.</i> (conjonction + proposition)</li>
+      <li><i>Despite the rain, they played.</i> / <i>Despite being tired, they played.</i> (préposition + nom ou V-ing)</li>
+      <li><i>It was raining. However, they played.</i> (adverbe en tête de phrase, virgule)</li>
+    </ul>
+    <p class="trap"><b>Attention&nbsp;!</b> On ne relie pas deux propositions par <i>however</i> et une simple virgule&nbsp;: ✗ <i>It was raining, however they played.</i> Il faut un point (ou un point-virgule), ou bien <i>but</i>.</p>
+  </div>
+</section>
+
+<section id="fonctions">
+  <h2>2. Les mots de liaison par fonction</h2>
+  <div class="lesson"><h3 style="margin-top:18px">Ajouter une idée</h3><div class="scroll"><table class="ref"><thead><tr><th>Mot de liaison</th><th>Sens et construction</th><th>Exemple</th></tr></thead><tbody><tr><td><i>and, also, too, as well</i></td><td>et, aussi&nbsp;; <i>also</i> avant le verbe, <i>too / as well</i> en fin de phrase</td><td><i>She plays the guitar and she sings too.</i></td></tr><tr><td><i>not only… but also</i></td><td>non seulement… mais aussi</td><td><i>He is not only fast but also very strong.</i></td></tr><tr><td><i>In addition, Moreover, Furthermore</i></td><td>de plus (écrit, soutenu)</td><td><i>The plan is expensive. Moreover, it is dangerous.</i></td></tr><tr><td><i>What's more, Besides</i></td><td>en plus (plus oral)</td><td><i>It's too late. Besides, I'm tired.</i></td></tr><tr><td><i>as well as</i> + nom ou V-ing</td><td>ainsi que</td><td><i>She speaks Spanish as well as English.</i></td></tr></tbody></table></div><h3 style="margin-top:18px">Opposer, concéder</h3><div class="scroll"><table class="ref"><thead><tr><th>Mot de liaison</th><th>Sens et construction</th><th>Exemple</th></tr></thead><tbody><tr><td><i>but, yet</i></td><td>mais, pourtant</td><td><i>He is tall, yet he is not good at basketball.</i></td></tr><tr><td><i>However, Nevertheless</i></td><td>cependant, néanmoins (adverbes + virgule)</td><td><i>It was late. However, nobody wanted to leave.</i></td></tr><tr><td><i>although, even though, though</i> + proposition</td><td>bien que, même si (fait réel)&nbsp;; jamais de subjonctif</td><td><i>Although he was tired, he kept playing.</i></td></tr><tr><td><i>despite, in spite of</i> + nom ou V-ing</td><td>malgré</td><td><i>Despite being tired, he kept playing.</i></td></tr><tr><td><i>whereas, while</i> + proposition</td><td>alors que (opposition entre deux faits)</td><td><i>I love football, whereas my sister hates it.</i></td></tr><tr><td><i>even if</i> + proposition</td><td>même si (hypothèse)</td><td><i>Even if it rains, we'll go.</i></td></tr><tr><td><i>On the other hand</i> / <i>On the contrary</i></td><td>d'un autre côté (deux aspects) / au contraire (on rejette l'idée précédente)</td><td><i>The city is noisy. On the other hand, there is a lot to do.</i></td></tr></tbody></table></div><h3 style="margin-top:18px">Donner une cause</h3><div class="scroll"><table class="ref"><thead><tr><th>Mot de liaison</th><th>Sens et construction</th><th>Exemple</th></tr></thead><tbody><tr><td><i>because</i> + proposition / <i>because of</i> + nom</td><td>parce que / à cause de</td><td><i>The match was cancelled because of the snow.</i></td></tr><tr><td><i>as, since</i> + proposition</td><td>comme, puisque (cause connue)</td><td><i>As it was raining, we stayed at home.</i></td></tr><tr><td><i>due to, owing to</i> + nom</td><td>en raison de, dû à</td><td><i>The delay was due to a strike.</i></td></tr><tr><td><i>thanks to</i> + nom</td><td>grâce à (cause positive)</td><td><i>Thanks to his coach, he improved a lot.</i></td></tr></tbody></table></div><h3 style="margin-top:18px">Exprimer une conséquence</h3><div class="scroll"><table class="ref"><thead><tr><th>Mot de liaison</th><th>Sens et construction</th><th>Exemple</th></tr></thead><tbody><tr><td><i>so</i></td><td>donc, alors (courant)</td><td><i>I was tired, so I went to bed.</i></td></tr><tr><td><i>Therefore, As a result, Consequently, Thus</i></td><td>par conséquent (écrit)</td><td><i>Prices rose. As a result, sales fell.</i></td></tr><tr><td><i>That's why</i></td><td>c'est pourquoi</td><td><i>He missed the bus. That's why he was late.</i></td></tr><tr><td><i>so</i> + adjectif + <i>that</i> / <i>such (a)</i> + nom + <i>that</i></td><td>si… que, tellement… que</td><td><i>It was so cold that the match was cancelled.</i> / <i>It was such a cold day that…</i></td></tr></tbody></table></div><h3 style="margin-top:18px">Exprimer un but</h3><div class="scroll"><table class="ref"><thead><tr><th>Mot de liaison</th><th>Sens et construction</th><th>Exemple</th></tr></thead><tbody><tr><td><i>to, in order to, so as to</i> + base verbale</td><td>pour, afin de (jamais <i>for</i> + verbe)</td><td><i>He trains every day to improve.</i></td></tr><tr><td><i>in order not to, so as not to</i></td><td>pour ne pas</td><td><i>I left early so as not to miss the train.</i></td></tr><tr><td><i>so that</i> + proposition</td><td>pour que (souvent avec <i>can, could, will, would</i>)</td><td><i>I'll speak slowly so that you can understand.</i></td></tr></tbody></table></div><h3 style="margin-top:18px">Organiser dans le temps</h3><div class="scroll"><table class="ref"><thead><tr><th>Mot de liaison</th><th>Sens et construction</th><th>Exemple</th></tr></thead><tbody><tr><td><i>First (of all), Then, Next, After that, Finally</i></td><td>d'abord, ensuite, après cela, enfin</td><td><i>First, read the text. Then, answer the questions.</i></td></tr><tr><td><i>when, as soon as, until, before, after</i> + proposition</td><td>quand, dès que, jusqu'à ce que&nbsp;; présent pour parler du futur</td><td><i>I'll call you as soon as I arrive.</i></td></tr><tr><td><i>while</i> + proposition / <i>during</i> + nom</td><td>pendant que / pendant</td><td><i>While I was reading, he left.</i> / <i>During the match, it rained.</i></td></tr><tr><td><i>Meanwhile</i></td><td>pendant ce temps</td><td><i>Meanwhile, his friends were waiting outside.</i></td></tr><tr><td><i>eventually</i></td><td>finalement, en fin de compte (≠ éventuellement)</td><td><i>After three hours, they eventually found the keys.</i></td></tr></tbody></table></div><h3 style="margin-top:18px">Donner un exemple</h3><div class="scroll"><table class="ref"><thead><tr><th>Mot de liaison</th><th>Sens et construction</th><th>Exemple</th></tr></thead><tbody><tr><td><i>for example, for instance</i></td><td>par exemple</td><td><i>Some sports, for example rugby, are dangerous.</i></td></tr><tr><td><i>such as</i> + nom, <i>like</i> (plus oral)</td><td>comme, tel que</td><td><i>He likes team sports such as basketball.</i></td></tr><tr><td><i>in particular, especially</i></td><td>en particulier, surtout</td><td><i>I love manga, especially action stories.</i></td></tr></tbody></table></div><h3 style="margin-top:18px">Poser une condition</h3><div class="scroll"><table class="ref"><thead><tr><th>Mot de liaison</th><th>Sens et construction</th><th>Exemple</th></tr></thead><tbody><tr><td><i>if</i></td><td>si</td><td><i>If you practise, you'll improve.</i></td></tr><tr><td><i>unless</i></td><td>à moins que, sauf si (= <i>if… not</i>)</td><td><i>You won't improve unless you practise.</i></td></tr><tr><td><i>as long as, provided that</i></td><td>à condition que</td><td><i>You can go out as long as you are back by ten.</i></td></tr><tr><td><i>otherwise</i></td><td>sinon</td><td><i>Hurry up, otherwise we'll be late.</i></td></tr><tr><td><i>in case</i></td><td>au cas où</td><td><i>Take an umbrella in case it rains.</i></td></tr></tbody></table></div><h3 style="margin-top:18px">Conclure, donner son avis</h3><div class="scroll"><table class="ref"><thead><tr><th>Mot de liaison</th><th>Sens et construction</th><th>Exemple</th></tr></thead><tbody><tr><td><i>In conclusion, To sum up, All in all, Overall</i></td><td>pour conclure, en résumé, globalement</td><td><i>All in all, it was a great season.</i></td></tr><tr><td><i>In my opinion, Personally, As far as I'm concerned</i></td><td>à mon avis, personnellement, en ce qui me concerne</td><td><i>In my opinion, school should start later.</i></td></tr></tbody></table></div></div>
+</section>
+
+<section id="pieges">
+  <h2>3. Les pièges des francophones</h2>
+  <div class="lesson"><div class="scroll"><table class="ref"><thead><tr><th>✗ À éviter</th><th>✓ Correct</th></tr></thead><tbody><tr><td><i>Eventually</i> pour «&nbsp;éventuellement&nbsp;»</td><td><i>possibly, maybe</i>. <i>Eventually</i> = finalement.</td></tr><tr><td><i>Actually</i> pour «&nbsp;actuellement&nbsp;»</td><td><i>currently, at the moment</i>. <i>Actually</i> = en fait.</td></tr><tr><td><i>According to me…</i></td><td><i>In my opinion…</i> (<i>according to</i> s'emploie pour l'avis de quelqu'un d'autre&nbsp;: <i>according to the coach</i>)</td></tr><tr><td><i>Despite he was tired…</i></td><td><i>Although he was tired…</i> / <i>Despite being tired…</i></td></tr><tr><td><i>Because the rain…</i></td><td><i>Because of the rain…</i></td></tr><tr><td><i>It was late, however we stayed.</i></td><td><i>It was late. However, we stayed.</i> / <i>It was late, but we stayed.</i></td></tr><tr><td><i>He trains for improve.</i></td><td><i>He trains to improve.</i></td></tr><tr><td><i>During I was eating…</i></td><td><i>While I was eating…</i></td></tr><tr><td><i>Unless you don't hurry…</i></td><td><i>Unless you hurry…</i> (<i>unless</i> contient déjà la négation)</td></tr><tr><td><i>When I will be older…</i></td><td><i>When I am older…</i></td></tr><tr><td><i>Beside, I am tired.</i></td><td><i>Besides, I am tired.</i> (<i>beside</i> = à côté de)</td></tr><tr><td><i>On the contrary</i> pour «&nbsp;d'un autre côté&nbsp;»</td><td><i>On the other hand</i></td></tr></tbody></table></div></div>
+</section>
+
+<section id="exercices">
+  <h2>4. Exercices</h2>
+  <div class="ex" id="ex-a"><h3>A – Sort the linking words</h3><p class="how">Pour chaque mot, cliquez sur sa catégorie.</p><div data-body></div></div>
+  <div class="ex" id="ex-b"><h3>B – Choose the correct option</h3><p class="how">Cliquez sur le mot qui convient.</p><div data-body></div></div>
+  <div class="ex" id="ex-c" data-mode="self"><h3>C – Rewrite the sentences</h3><p class="how">Réécrivez chaque phrase avec le mot entre parenthèses, sans changer le sens. Comparez ensuite avec la réponse proposée.</p><div data-body></div></div>
+  <div class="ex" id="ex-d"><h3>D – Phones at school: yes or no?</h3><p class="how">Complétez le texte avec les mots de la liste. Chaque mot s'emploie une fois.</p>
+    <div class="bank"><span>However</span><span>First of all</span><span>because of</span><span>Moreover</span><span>although</span><span>such as</span><span>so that</span><span>In conclusion</span><span>As a result</span><span>whereas</span><span>unless</span><span>In my opinion</span></div><div data-body></div></div>
+  <div class="ex" id="ex-e" data-mode="self"><h3>E – Translate into English</h3><p class="how">Traduisez, puis comparez avec la traduction proposée.</p><div data-body></div></div>
+  <div class="ex" id="ex-f" data-mode="write"><h3>F – Writing</h3><p class="how">Choisissez un sujet et écrivez 120 à 150 mots. Utilisez au moins <b>8 mots de liaison</b> de <b>5 catégories</b> différentes. Plan conseillé&nbsp;: introduction – arguments pour – arguments contre – avis et conclusion.</p>
+    <ul><li><i>Should video games be considered a sport?</i></li><li><i>Is it better to live in a big city or in the countryside?</i></li><li><i>Should school start later in the morning?</i></li></ul>
+    <textarea id="essay" rows="12" aria-label="Votre texte"></textarea><div class="count" id="count" aria-live="polite"></div></div>
+</section>
+</main>
+<footer>FxPriour – grammar-activities</footer>
+<script>
+{
+const N = ' ';
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').trim().replace(/[.?!;,:]+$/, '').trim();
+
+/* --- données --- */
+const CATS = ['Addition', 'Contrast', 'Cause', 'Consequence', 'Purpose', 'Example', 'Condition', 'Time / conclusion'];
+// mot, catégories acceptées (indices)
+const A = [['although',[1]],['therefore',[3]],['moreover',[0]],['because of',[2]],['unless',[6]],['for instance',[5]],['despite',[1]],['as a result',[3]],['in addition',[0]],['whereas',[1]],['so that',[4]],['due to',[2]],['finally',[7]],['however',[1]],['such as',[5]],['in order to',[4]],['as long as',[6]],['since',[2,7]],["what's more",[0]],['to sum up',[7]]];
+// {a/b*} : * = bonne réponse
+const B = ['{Although/Despite*} the bad weather, the game went on.', 'He failed the test {because*/because of} he didn’t revise.', 'I’m going to bed. I’m exhausted. {However/Besides*}, I have to get up early.', 'She trained every day {to*/for} win the championship.', 'You won’t get in {if/unless*} you have a ticket.', '{While/During*} the holidays, I read three novels.', 'My brother loves rap, {whereas*/therefore} I prefer rock.', 'It was {so/such*} a good concert that we stayed until the end.', 'I’ll text you as soon as I {get*/will get} home.', 'The road was closed. {As a result*/On the contrary}, we arrived late.', '{Eventually*/Possibly}, after three hours, they found the keys.', '{In my opinion*/According to me}, social media is dangerous for teenagers.'];
+const C = [['Although it was raining, they went out. (despite)', 'Despite the rain, they went out. / Despite it raining, they went out.'], ['The match was cancelled because of the snow. (because)', 'The match was cancelled because it was snowing / because there was snow.'], ['He was injured, but he played. (However)', 'He was injured. However, he played.'], ['She is saving money because she wants to buy a guitar. (in order to)', 'She is saving money in order to buy a guitar.'], ['If you don’t practise, you won’t improve. (unless)', 'Unless you practise, you won’t improve.'], ['It was very hot, so we stayed inside. (so… that)', 'It was so hot that we stayed inside.'], ['He is talented. He also works very hard. (not only… but also)', 'He is not only talented but also very hardworking.'], ['The bus was late, so I missed the start of the film. (As a result)', 'The bus was late. As a result, I missed the start of the film.']];
+const D = ['Should teenagers be allowed to use their phones at school? [First of all], phones can be useful in class. Students can look up information quickly, [so that] lessons become more interactive. [Moreover], many apps, [such as] online dictionaries, help students learn. [However], phones can also be a serious distraction. Many students check social media in class [although] they know it is forbidden, and lessons are often interrupted [because of] notifications. [As a result], students pay less attention and their marks go down.', 'Some people think phones should be banned completely, [whereas] others believe students should learn to use them responsibly. [In my opinion], phones should stay in bags [unless] a teacher asks students to use them. [In conclusion], a phone is just a tool: it all depends on how we use it.'];
+const E = [['Bien qu’il soit fatigué, il continue à s’entraîner.', 'Although he is tired, he keeps training. / Even though he is tired, he goes on training.'], ['Malgré la pluie, le match a eu lieu.', 'Despite the rain, the match took place. / In spite of the rain, the match went ahead.'], ['Je révise ce soir pour ne pas rater l’examen.', 'I’m revising tonight so as not to fail the exam. / …in order not to fail the exam.'], ['Je t’appellerai dès que j’arriverai.', 'I’ll call you as soon as I arrive. (pas de will après as soon as)'], ['En fait, il n’est pas venu à cause de la grève.', 'Actually, he didn’t come because of the strike.'], ['Il a finalement accepté, mais il est actuellement malade.', 'He eventually agreed, but he is currently ill. (eventually = finalement, currently = actuellement)']];
+// mots de liaison reconnus dans l'exercice F (catégorie)
+const LW = {0:['and','also','too','as well','not only','in addition','moreover','furthermore',"what's more",'besides','as well as'],1:['but','yet','however','nevertheless','although','even though','though','despite','in spite of','whereas','while','even if','on the other hand','on the contrary'],2:['because','because of','as','since','due to','owing to','thanks to'],3:['so','therefore','as a result','consequently','thus',"that's why"],4:['to','in order to','so as to','so that','in order not to','so as not to'],5:['for example','for instance','such as','like','in particular','especially'],6:['if','unless','as long as','provided that','otherwise','in case'],7:['first','first of all','then','next','after that','finally','meanwhile','eventually','in conclusion','to sum up','all in all','overall','in my opinion','personally',"as far as i'm concerned"]};
+// mots trop ambigus pour être comptés automatiquement
+const SKIP = new Set(['and','to','as','so','like','if','then','first','too']);
+
+/* --- rendu --- */
+const inp = a => `<input class="w" data-a="${esc(a)}" aria-label="réponse" autocomplete="off" spellcheck="false" autocapitalize="off">`;
+const body = id => document.querySelector('#' + id + ' [data-body]');
+const listOf = (arr, f) => '<ol>' + arr.map(f).join('') + '</ol>';
+body('ex-a').innerHTML = listOf(A, ([w, ok]) => `<li><b>${esc(w)}</b><span class="grp cat" role="group">${CATS.map((c, i) => `<button type="button" class="opt" data-ok="${ok.includes(i) ? 1 : 0}">${c}</button>`).join('')}</span></li>`);
+body('ex-b').innerHTML = listOf(B, t => '<li>' + esc(t).replace(/\{([^}]+)\}/g, (_, g) => `<span class="grp" role="group">${g.split('/').map(o => `<button type="button" class="opt" data-ok="${o.endsWith('*') ? 1 : 0}">${o.replace('*', '')}</button>`).join('')}</span>`) + '</li>');
+const selfList = arr => listOf(arr, ([q, a]) => `<li>${esc(q)}<textarea aria-label="votre réponse"></textarea><div class="fix">Réponse possible${N}: <i>${esc(a)}</i></div></li>`);
+body('ex-c').innerHTML = selfList(C);
+body('ex-e').innerHTML = selfList(E);
+let k = 0;
+body('ex-d').innerHTML = D.map(p => '<p style="line-height:2.2">' + esc(p).replace(/\[([^\]]+)\]/g, (_, a) => `<b>${++k})</b>${N}${inp(a)}`) + '</p>').join('');
+
+/* --- barre d'outils et correction --- */
+for (const ex of document.querySelectorAll('.ex')) {
+  const m = ex.dataset.mode;
+  if (m === 'write') { ex.insertAdjacentHTML('beforeend', `<div class="bar"><button type="button" data-act="reset">Effacer</button></div>`); continue; }
+  ex.insertAdjacentHTML('beforeend', `<div class="bar">${m === 'self' ? '' : '<button type="button" class="main" data-act="check">Vérifier</button>'}<button type="button" data-act="show">${m === 'self' ? 'Voir les réponses' : 'Afficher les réponses'}</button><button type="button" data-act="reset">Recommencer</button><span class="score" aria-live="polite"></span></div>`);
+}
+const mark = (el, ok) => { el.classList.remove('ok', 'bad', 'shown'); el.classList.add(ok ? 'ok' : 'bad'); };
+function check(ex) {
+  let good = 0, total = 0;
+  for (const i of ex.querySelectorAll('input')) { total++; const ok = i.dataset.a.split('|').map(norm).includes(norm(i.value)); if (ok) good++; mark(i, ok); }
+  for (const g of ex.querySelectorAll('.grp')) {
+    total++; const s = g.querySelector('.sel'); const ok = !!s && s.dataset.ok === '1'; if (ok) good++;
+    g.querySelectorAll('.opt').forEach(b => b.classList.remove('ok', 'bad', 'shown')); if (s) mark(s, ok);
+  }
+  ex.querySelector('.score').textContent = `${good}${N}/${N}${total}` + (good === total ? ' – bravo' + N + '!' : '');
+}
+function show(ex) {
+  for (const i of ex.querySelectorAll('input')) { i.value = i.dataset.a.split('|')[0]; i.classList.remove('ok', 'bad'); i.classList.add('shown'); }
+  for (const g of ex.querySelectorAll('.grp')) g.querySelectorAll('.opt').forEach(b => { b.classList.remove('ok', 'bad'); b.classList.toggle('shown', b.dataset.ok === '1'); });
+  ex.querySelectorAll('.fix').forEach(f => f.classList.add('on'));
+  const s = ex.querySelector('.score'); if (s) s.textContent = '';
+}
+function reset(ex) {
+  ex.querySelectorAll('input,textarea').forEach(i => { i.value = ''; i.classList.remove('ok', 'bad', 'shown'); });
+  ex.querySelectorAll('.opt').forEach(b => b.classList.remove('sel', 'ok', 'bad', 'shown'));
+  ex.querySelectorAll('.fix').forEach(f => f.classList.remove('on'));
+  const s = ex.querySelector('.score'); if (s) s.textContent = '';
+  if (ex.id === 'ex-f') count();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const ex = b.closest('.ex');
+  if (b.classList.contains('opt')) { const g = b.closest('.grp'); g.querySelectorAll('.opt').forEach(o => { o.classList.remove('sel', 'ok', 'bad', 'shown'); o.setAttribute('aria-pressed', 'false'); }); b.classList.add('sel'); b.setAttribute('aria-pressed', 'true'); return; }
+  const a = b.dataset.act; if (a === 'check') check(ex); else if (a === 'show') show(ex); else if (a === 'reset') reset(ex);
+});
+document.addEventListener('input', e => { if (e.target.matches('input')) e.target.classList.remove('ok', 'bad', 'shown'); if (e.target.id === 'essay') count(); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); check(e.target.closest('.ex')); } });
+
+/* --- compteur de l'exercice F --- */
+const essay = document.getElementById('essay'), out = document.getElementById('count');
+function count() {
+  let t = ' ' + essay.value.toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ') + ' ';
+  const words = essay.value.trim() ? essay.value.trim().split(/\s+/).length : 0;
+  const all = []; for (const c in LW) for (const w of LW[c]) if (!SKIP.has(w)) all.push([w, +c]);
+  all.sort((a, b) => b[0].length - a[0].length);
+  const found = [], cats = new Set();
+  for (const [w, c] of all) { const re = new RegExp(' ' + w.replace(/'/g, "'") + ' ', 'g'); const m = t.match(re); if (m) { found.push(w + (m.length > 1 ? ' ×' + m.length : '')); cats.add(c); t = t.replace(re, ' # '); } }
+  const n = found.reduce((s, f) => s + (+(f.split('×')[1] || 1)), 0);
+  out.innerHTML = `<b>${words}</b> mots (objectif${N}: 120–150) · <b>${n}</b> mots de liaison repérés (objectif${N}: 8) · <b>${cats.size}</b> catégories (objectif${N}: 5)` + (found.length ? `<br>Repérés${N}: <i>${esc(found.join(', '))}</i>` : '') + `<br><span style="font-size:14px">Le compteur ne voit pas les mots trop ambigus (<i>and, so, as, if, to, like, then…</i>)${N}: ils comptent quand même pour votre professeur.</span>` + (words >= 120 && words <= 150 && n >= 8 && cats.size >= 5 ? `<br><b style="color:var(--ok)">Objectifs atteints${N}!</b>` : '');
+}
+count();
+}
+</script>
+</body>
+</html>
